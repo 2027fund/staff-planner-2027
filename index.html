@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 업무용 수첩 보고</title>
+<meta name="claude:search" content="학교 교직원 업무용 수첩(교무수첩) 구입 방식을 교장에게 보고하는 한 페이지 업무 보고서입니다. 다이어리 2종과 패드폴리오, 접이식 독서대 등 4가지 선택지를 그림 카드로 보여 주고, 색상 견본을 눌러 볼 수 있습니다. 1인당 단가 비교, 지난 2년 신청 현황, 추진 절차와 검토 사항이 이어집니다. 결재용 보고서, 품의 자료, 비품 구입 안내 페이지와 비슷합니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+/* VOICE work: 교장선생님께 드리는 결재 전 업무 보고, 차분하고 정돈된 톤
+   IDEA 교무수첩 한 면 — 블루블랙 잉크로 쓴 보고에 선생님의 빨간 펜 체크
+   PICTURE 4가지 선택지를 실제 물건처럼 그린 카드 4장, 색상 견본을 누르면 그림 색이 바뀜
+   COLOUR 흰 종이, 잉크 #16202c, 블루블랙 #23408e 띠, 빨간 펜 #d93a26 강조
+   TYPE Pretendard 800 제목 + Pretendard 본문
+   LAYOUT 상단 파란 띠(결론·핵심 수치) → 선택지 4열(720px 2열, 휴대폰 1열) → 가격·배경 2단 → 절차·검토 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f141b);--ink:light-dark(#16202c,#e8ecf1);--mut:light-dark(#5b6675,#9ba7b5);--line:light-dark(#e2e6eb,#283241);--blue:light-dark(#23408e,#1a2c63);--blue2:light-dark(#e9eefa,#172036);--red:light-dark(#d93a26,#ff6b56);--tint:light-dark(#f4f6f9,#161e29);--paper:light-dark(#fbfaf6,#e9e6dd);--bar:light-dark(#23408e,#7f9cf0);--d1:light-dark(#22314f,#9fb3ec);--d2:light-dark(#7a8fc4,#5a74bd);--d3:light-dark(#b9c3dc,#34456e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(22px,2.4vw,28px);font-weight:800;margin-bottom:6px}
+.lead{color:var(--mut);margin:0 0 22px;max-width:62ch}
+.nw{white-space:nowrap}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--blue);color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;opacity:.85;margin-bottom:14px}
+.top h1{font-size:clamp(30px,4.2vw,48px);font-weight:800;line-height:1.12;max-width:20ch}
+.top p{margin:14px 0 0;max-width:60ch;font-size:17px;opacity:.92}
+.ask{display:inline-flex;align-items:center;gap:10px;margin-top:20px;background:#fff;color:#16202c;border-radius:10px;padding:10px 16px;font-weight:700;font-size:15px}
+.ask svg{flex:none}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:1px;margin-top:28px;background:rgba(255,255,255,.22);border-radius:12px;overflow:hidden}
+.kpi{background:var(--blue);padding:14px 16px}
+.kpi b{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.kpi span{font-size:14px;opacity:.85}
+</style>
+<header class="band top">
+ <div class="wrap">
+  <div class="meta"><span>업무 보고</span><span>2026년 12월</span><span>교직원 업무용 수첩(교무수첩) 구입</span></div>
+  <h1>2027 업무용 수첩, 교직원이 4가지 중 하나를 고르도록 운영하겠습니다</h1>
+  <p>매년 다이어리를 일괄 구입했으나 다이어리를 쓰지 않는 교직원도 있어, 올해는 다이어리 2종에 업무용품 2종을 더해 각자 실제로 쓸 물품을 고르게 하려 합니다.</p>
+  <div class="ask"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9.5" fill="none" stroke="#d93a26" stroke-width="2"/><path d="M6.5 11.5l3 3 6-7" fill="none" stroke="#d93a26" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>검토 요청: 선택지 4종 운영 및 1인당 최대 24,750원 지원</div>
+  <div class="kpis">
+   <div class="kpi"><b>4종</b><span>다이어리 2 · 업무용품 2</span></div>
+   <div class="kpi"><b>18,600~24,750원</b><span>1인당 단가</span></div>
+   <div class="kpi"><b>약 47만~62만 원</b><span>예상 예산 (25명 기준)</span></div>
+   <div class="kpi"><b>4명</b><span>2026년 ‘구입하지 않음’ 응답</span></div>
+  </div>
+ </div>
+</header>
+
+<style>
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:1100px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.pic{position:relative;background:var(--tint);aspect-ratio:24/17}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}
+.num{position:absolute;top:12px;left:12px;font-size:14px;font-weight:800;color:var(--red);background:var(--bg);border:2px solid var(--red);border-radius:999px;padding:2px 11px}
+.kind{position:absolute;top:12px;right:12px;font-size:13px;color:var(--mut);background:var(--bg);border-radius:999px;padding:3px 10px}
+.body{display:flex;flex-direction:column;gap:10px;padding:16px 18px 18px;flex:1}
+.card h3{font-size:18px;font-weight:800}
+.price{font-size:24px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.price small{font-size:14px;font-weight:600;color:var(--mut);margin-left:4px}
+.desc{margin:0;font-size:15px;color:var(--mut)}
+.sw{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.sw button{display:flex;align-items:center;gap:6px;min-height:36px;padding:4px 10px 4px 5px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.sw button i{display:flex;width:24px;height:24px;border-radius:50%;overflow:hidden;border:1px solid rgba(0,0,0,.15)}
+.sw button i u{flex:1}
+.sw button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.sw button:focus-visible,.go:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.one{font-size:13px;color:var(--mut);margin-top:auto}
+.go{display:flex;justify-content:center;align-items:center;min-height:44px;border-radius:10px;background:var(--blue2);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+.go:hover{background:var(--blue);color:#fff}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+</style>
+<section class="band">
+ <div class="wrap">
+  <h2>선택지 4가지</h2>
+  <p class="lead">교직원 1인당 1개를 고릅니다. 다이어리를 쓰는 분은 선택 1·2, 다이어리 대신 메모·서류 정리나 독서에 쓸 물품을 원하는 분은 선택 3·4를 고르면 됩니다. 색상 견본을 누르면 그림 색이 바뀝니다.</p>
+  <div class="opts">
+
+   <article class="card" style="--c1:#22314f;--c2:#9aa0a8">
+    <div class="pic">
+     <svg viewBox="0 0 240 170" aria-label="양지 유즈어리 다이어리 그림">
+      <ellipse cx="122" cy="155" rx="74" ry="7" fill="#000" opacity=".13"/>
+      <rect x="80" y="24" width="98" height="128" rx="5" fill="var(--paper)"/>
+      <g fill="none" stroke="#000" opacity=".08"><path d="M174 30v116M171 30v116"/></g>
+      <rect x="70" y="18" width="100" height="132" rx="6" fill="var(--c1)"/>
+      <rect x="70" y="18" width="22" height="132" rx="6" fill="var(--c2)"/>
+      <rect x="86" y="18" width="6" height="132" fill="var(--c2)"/>
+      <rect x="150" y="18" width="7" height="132" fill="var(--c2)"/>
+      <rect x="70" y="18" width="100" height="132" rx="6" fill="url(#shine)"/>
+      <text x="121" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" opacity=".75" letter-spacing="1">2027</text>
+      <rect x="104" y="72" width="34" height="1.5" fill="#fff" opacity=".45"/>
+     </svg>
+     <span class="num">선택 1</span><span class="kind">다이어리</span>
+    </div>
+    <div class="body">
+     <h3>양지다이어리 유즈어리25B</h3>
+     <div class="price">19,500원</div>
+     <p class="desc">2026년에 가장 많이 신청한(13명) 양지 다이어리입니다. 두 가지 색을 배색한 표지입니다.</p>
+     <div class="sw" role="group" aria-label="선택 1 색상">
+      <button type="button" data-c="#22314f,#9aa0a8" aria-pressed="true"><i><u style="background:#22314f"></u><u style="background:#9aa0a8"></u></i>네이비+그레이</button>
+      <button type="button" data-c="#9e2429,#dcc9a8" aria-pressed="false"><i><u style="background:#9e2429"></u><u style="background:#dcc9a8"></u></i>레드+베이지</button>
+      <button type="button" data-c="#5a3a24,#c49a6c" aria-pressed="false"><i><u style="background:#5a3a24"></u><u style="background:#c49a6c"></u></i>브라운+탄</button>
+      <button type="button" data-c="#1d1d1f,#8e9196" aria-pressed="false"><i><u style="background:#1d1d1f"></u><u style="background:#8e9196"></u></i>블랙+그레이</button>
+     </div>
+     <a class="go" href="https://www.coupang.com/vp/products/9701018733?itemId=29019774452&vendorItemId=95947522269&q=%EC%96%91%EC%A7%80%EB%8B%A4%EC%9D%B4%EC%96%B4%EB%A6%AC+%EC%9C%A0%EC%A6%88%EC%96%B4%EB%A6%AC25b&searchId=3eebfe77712891&sourceType=search&rank=0&itemsCount=60&searchRank=0&traceId=mxedr906" target="_blank" rel="noopener">쿠팡에서 상품 보기</a>
+    </div>
+   </article>
+
+   <article class="card" style="--c1:#263a63;--c2:#263a63">
+    <div class="pic">
+     <svg viewBox="0 0 240 170" aria-label="모트모트 만년형 다이어리와 플랜보드 그림">
+      <ellipse cx="118" cy="155" rx="84" ry="7" fill="#000" opacity=".13"/>
+      <g transform="rotate(6 178 95)">
+       <rect x="146" y="40" width="64" height="104" rx="4" fill="#fff" stroke="#000" stroke-opacity=".12"/>
+       <rect x="146" y="40" width="64" height="14" rx="4" fill="var(--c1)"/>
+       <g fill="none" stroke="#000" stroke-opacity=".14">
+        <path d="M152 64h52M152 78h52M152 92h52M152 106h52M152 120h52M152 134h52"/>
+        <path d="M159.4 58v80M166.8 58v80M174.2 58v80M181.6 58v80M189 58v80M196.4 58v80"/>
+       </g>
+       <rect x="167" y="85" width="7" height="7" fill="var(--red)" opacity=".7"/>
+      </g>
+      <rect x="44" y="24" width="98" height="128" rx="10" fill="var(--paper)"/>
+      <rect x="34" y="18" width="100" height="132" rx="12" fill="var(--c1)"/>
+      <rect x="34" y="18" width="100" height="132" rx="12" fill="url(#shine)"/>
+      <rect x="54" y="48" width="60" height="30" rx="4" fill="#fff" opacity=".9"/>
+      <text x="84" y="67" text-anchor="middle" font-size="10" font-weight="700" fill="#16202c">STORY</text>
+      <rect x="120" y="18" width="5" height="132" fill="#000" opacity=".12"/>
+     </svg>
+     <span class="num">선택 2</span><span class="kind">만년형 다이어리</span>
+    </div>
+    <div class="body">
+     <h3>모트모트 만년형 다이어리 스토리 + 플랜보드 먼슬리</h3>
+     <div class="price">18,600원<small>16,800 + 1,800</small></div>
+     <p class="desc">날짜를 직접 써서 쓰는 만년형 다이어리에 한 달 계획판(플랜보드)을 함께 드립니다.</p>
+     <div class="sw" role="group" aria-label="선택 2 색상">
+      <button type="button" data-c="#263a63,#263a63" aria-pressed="true"><i><u style="background:#263a63"></u></i>네이비</button>
+      <button type="button" data-c="#efb3c3,#efb3c3" aria-pressed="false"><i><u style="background:#efb3c3"></u></i>핑크</button>
+      <button type="button" data-c="#c8343a,#c8343a" aria-pressed="false"><i><u style="background:#c8343a"></u></i>레드</button>
+      <button type="button" data-c="#f1dc8c,#f1dc8c" aria-pressed="false"><i><u style="background:#f1dc8c"></u></i>버터</button>
+      <button type="button" data-c="#9b9ea3,#9b9ea3" aria-pressed="false"><i><u style="background:#9b9ea3"></u></i>그레이</button>
+      <button type="button" data-c="#6b4a36,#6b4a36" aria-pressed="false"><i><u style="background:#6b4a36"></u></i>커피</button>
+     </div>
+     <div class="links">
+      <a class="go" href="https://www.coupang.com/vp/products/9801880383?itemId=29351195339&vendorItemId=96264340180" target="_blank" rel="noopener">다이어리</a>
+      <a class="go" href="https://www.coupang.com/vp/products/7858649419?itemId=21439291851&vendorItemId=81028663978" target="_blank" rel="noopener">플랜보드</a>
+     </div>
+    </div>
+   </article>
+
+   <article class="card" style="--c1:#d8c6a6;--c2:#d8c6a6">
+    <div class="pic">
+     <svg viewBox="0 0 240 170" aria-label="패드폴리오와 리갈 패드 그림">
+      <ellipse cx="120" cy="155" rx="96" ry="7" fill="#000" opacity=".13"/>
+      <rect x="22" y="26" width="98" height="124" rx="6" fill="var(--c1)"/>
+      <rect x="120" y="26" width="98" height="124" rx="6" fill="var(--c1)"/>
+      <rect x="22" y="26" width="196" height="124" rx="6" fill="url(#shine)"/>
+      <rect x="116" y="26" width="8" height="124" fill="#000" opacity=".14"/>
+      <path d="M30 96h82v46H30z" fill="#000" opacity=".10"/>
+      <rect x="40" y="104" width="34" height="22" rx="2" fill="#fff" opacity=".85"/>
+      <rect x="132" y="34" width="76" height="108" rx="2" fill="#f7e98a"/>
+      <rect x="132" y="34" width="76" height="12" fill="#c9b54a"/>
+      <g stroke="#6b9bd1" stroke-opacity=".55"><path d="M136 58h68M136 67h68M136 76h68M136 85h68M136 94h68M136 103h68M136 112h68M136 121h68M136 130h68"/></g>
+      <path d="M146 48v92" stroke="var(--red)" stroke-opacity=".7"/>
+      <rect x="194" y="38" width="5" height="34" rx="2" fill="#2b2b2b" transform="rotate(14 196 55)"/>
+     </svg>
+     <span class="num">선택 3</span><span class="kind">메모·서류 정리</span>
+    </div>
+    <div class="body">
+     <h3>스탠다드 패드폴리오 A5 + 리갈 패드 A5 2세트</h3>
+     <div class="price">24,740원</div>
+     <p class="desc">회의·연수 메모용 리갈 패드를 끼워 쓰는 A5 커버입니다. 다이어리를 쓰지 않는 분을 위한 선택지입니다.</p>
+     <div class="sw" role="group" aria-label="선택 3 색상">
+      <button type="button" data-c="#d8c6a6,#d8c6a6" aria-pressed="true"><i><u style="background:#d8c6a6"></u></i>베이지</button>
+      <button type="button" data-c="#222326,#222326" aria-pressed="false"><i><u style="background:#222326"></u></i>블랙</button>
+      <button type="button" data-c="#8d9095,#8d9095" aria-pressed="false"><i><u style="background:#8d9095"></u></i>그레이</button>
+      <button type="button" data-c="#273857,#273857" aria-pressed="false"><i><u style="background:#273857"></u></i>네이비</button>
+     </div>
+     <a class="go" href="https://www.coupang.com/vp/products/4900028893?itemId=25755415530&vendorItemId=92743641753" target="_blank" rel="noopener">쿠팡에서 상품 보기</a>
+    </div>
+   </article>
+
+   <article class="card">
+    <div class="pic">
+     <svg viewBox="0 0 240 170" aria-label="접이식 독서대 그림">
+      <ellipse cx="120" cy="155" rx="88" ry="7" fill="#000" opacity=".13"/>
+      <path d="M82 150l26-70M158 150l-26-70" stroke="#7d848c" stroke-width="5" stroke-linecap="round"/>
+      <path d="M70 136l30-104h76l-6 104z" fill="#d9dde2"/>
+      <path d="M70 136l30-104h8l-30 104z" fill="#fff" opacity=".55"/>
+      <rect x="60" y="132" width="116" height="10" rx="3" fill="#aab1b9"/>
+      <path d="M86 126l20-84 30 4-16 80z" fill="#fff" stroke="#000" stroke-opacity=".12"/>
+      <path d="M120 126l16-80 32-4-6 84z" fill="#fbfbf8" stroke="#000" stroke-opacity=".12"/>
+      <g stroke="#000" stroke-opacity=".13"><path d="M104 62l22 3M101 74l22 3M98 86l22 3M95 98l22 3M137 62l24-3M135 74l25-3M133 86l26-3M131 98l27-3"/></g>
+      <path d="M100 146h40" stroke="#7d848c" stroke-width="5" stroke-linecap="round"/>
+     </svg>
+     <span class="num">선택 4</span><span class="kind">독서·자료 보기</span>
+    </div>
+    <div class="body">
+     <h3>코믈리 다용도 높이 조절 접이식 독서대</h3>
+     <div class="price">24,750원</div>
+     <p class="desc">높이를 조절해 책, 교과서, 태블릿을 세워 볼 수 있습니다. 접으면 서랍에 보관할 수 있습니다.</p>
+     <p class="one">단일 색상</p>
+     <a class="go" href="https://www.coupang.com/vp/products/7187172452?itemId=18138407570&vendorItemId=85294721324" target="_blank" rel="noopener">쿠팡에서 상품 보기</a>
+    </div>
+   </article>
+
+  </div>
+  <p class="note">그림과 색상 견본은 이해를 돕기 위한 것으로 실제 제품 색과 다를 수 있습니다. 가격은 담당자 조사 시점의 쿠팡 판매가이며 주문 시 달라질 수 있습니다.</p>
+ </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);border-top:1px solid var(--line)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.bars{display:grid;gap:14px}
+.bar .lab{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:5px}
+.bar .lab b{white-space:nowrap}
+.track{display:flex;height:18px;background:var(--tint);border-radius:4px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--bar)}
+.track i.add{background:var(--red)}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mut);margin-top:12px}
+.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--c)}
+.yr{margin-bottom:22px}
+.yr h3{font-size:16px;font-weight:700;margin-bottom:8px}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.dots i{width:22px;height:22px;border-radius:5px;background:var(--c)}
+.dots i.no{background:transparent;border:2px dashed var(--red)}
+.dots i.na{background:transparent;border:2px dashed var(--line)}
+.sum{font-size:15px;color:var(--mut);margin:0}
+.sum b{color:var(--ink)}
+.src{font-size:13px;color:var(--mut)}
+</style>
+<section class="band" style="padding-top:0">
+ <div class="wrap two" style="padding-top:clamp(28px,4vw,56px)">
+  <div>
+   <h2>1인당 단가는 18,600~24,750원</h2>
+   <p class="lead">가장 비싼 독서대와 가장 저렴한 모트모트 세트의 차이는 6,150원입니다.</p>
+   <div class="bars" id="bars"></div>
+   <div class="key"><span style="--c:var(--bar)">본품</span><span style="--c:var(--red)">플랜보드(추가 구성)</span></div>
+   <p class="note">예상 예산 = 교직원 25명(2026년 신청 인원) × 단가. 모두 최저가 선택 시 465,000원, 모두 최고가 선택 시 618,750원입니다.</p>
+  </div>
+  <div>
+   <h2>해마다 4명은 수첩을 받지 않았습니다</h2>
+   <p class="lead">다이어리만 고를 수 있었던 지난 2년간 ‘구입하지 않음’ 응답이 꾸준히 나왔습니다. 다이어리가 아닌 업무용품을 더해 모든 교직원이 받을 수 있게 하려는 것이 이번 변경의 목적입니다.</p>
+   <div class="yr"><h3>2026년 (25명)</h3><div class="dots" id="d26"></div><p class="sum" id="s26"></p></div>
+   <div class="yr"><h3>2025년 (23명)</h3><div class="dots" id="d25"></div><p class="sum" id="s25"></p></div>
+   <p class="src">출처: <a href="https://docs.google.com/spreadsheets/d/1cpdj8pLKvmOYghi_C7nsP1YMbcd7C6AiXWXu8arlx1k/edit" target="_blank" rel="noopener">2026 신청 시트</a> · <a href="https://docs.google.com/spreadsheets/d/1bK_7RMp9Q0XnhWIltuoNH2_J7WmDKE9Al5jAFTyYtLE/edit" target="_blank" rel="noopener">2025 신청 시트</a></p>
+  </div>
+ </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s;margin-bottom:0}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{position:relative;padding:18px 18px 18px 0;border-top:3px solid var(--blue)}
+@media(max-width:760px){.step{border-top:0;border-left:3px solid var(--blue);padding:4px 0 18px 18px}}
+.step b{display:block;font-size:17px;margin-bottom:4px}
+.step span{font-size:15px;color:var(--mut)}
+.step em{font-style:normal;color:var(--red);font-weight:800;font-size:14px}
+.chk{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:900px){.chk{grid-template-columns:minmax(0,1fr)}}
+.chk li{background:var(--tint);border-radius:12px;padding:16px 18px;font-size:15px}
+.chk li b{display:block;font-size:16px;margin-bottom:4px}
+footer{border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+</style>
+<section class="band" style="background:var(--bg);border-top:1px solid var(--line)">
+ <div class="wrap">
+  <h2>추진 절차</h2>
+  <p class="lead">지난해와 같이 공유 시트로 신청을 받아 일괄 주문합니다.</p>
+  <div class="steps">
+   <div class="step"><em>1단계</em><b>보고 및 검토</b><span>선택지 4종과 1인당 지원 한도 확정</span></div>
+   <div class="step"><em>2단계</em><b>교직원 선택 조사</b><span>공유 시트에 선택 번호와 색상 기입, ‘구입하지 않음’도 선택 가능</span></div>
+   <div class="step"><em>3단계</em><b>취합 및 주문</b><span>품절 색상 확인 후 품목별로 일괄 주문</span></div>
+   <div class="step"><em>4단계</em><b>배부</b><span>입고 확인 후 교직원별 배부</span></div>
+  </div>
+ </div>
+</section>
+<footer class="band" style="padding-block:20px"><div class="wrap">2027 교직원 업무용 수첩 구입 업무 보고 · 가격과 인원은 보고 작성 시점 기준입니다.</div></footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="shine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs></svg>
+
+<script>
+{
+ const prices=[
+  {n:'선택 1 · 양지 유즈어리25B',v:19500},
+  {n:'선택 2 · 모트모트 + 플랜보드',v:16800,a:1800},
+  {n:'선택 3 · 패드폴리오 + 리갈 패드',v:24740},
+  {n:'선택 4 · 접이식 독서대',v:24750}
+ ];
+ const max=24750,fmt=x=>x.toLocaleString('ko-KR');
+ document.getElementById('bars').innerHTML=prices.map(p=>{
+  const t=p.v+(p.a||0);
+  return `<div class="bar"><div class="lab"><span>${p.n}</span><b>${fmt(t)}원</b></div><div class="track"><i style="width:${p.v/max*100}%"></i>${p.a?`<i class="add" style="width:${p.a/max*100}%"></i>`:''}</div></div>`;
+ }).join('');
+
+ const years={
+  d26:{g:[['양지 다이어리',13,'var(--d1)'],['모트모트 다이어리',6,'var(--d2)'],['참쌤스쿨 다이어리(별도 신청)',2,'var(--d3)'],['구입하지 않음',4,'no']],s:'s26'},
+  d25:{g:[['캐쥬얼플래너',13,'var(--d1)'],['기타 제품',5,'var(--d2)'],['구입하지 않음',4,'no'],['미응답',1,'na']],s:'s25'}
+ };
+ for(const id in years){
+  const y=years[id];
+  document.getElementById(id).innerHTML=y.g.map(([n,c,col])=>Array.from({length:c},()=>col==='no'||col==='na'?`<i class="${col}" title="${n}"></i>`:`<i style="--c:${col}" title="${n}"></i>`).join('')).join('');
+  document.getElementById(y.s).innerHTML=y.g.map(([n,c])=>`${n} <b>${c}명</b>`).join(' · ');
+ }
+
+ for(const g of document.querySelectorAll('.sw')){
+  g.addEventListener('click',e=>{
+   const b=e.target.closest('button');if(!b)return;
+   const [c1,c2]=b.dataset.c.split(',');
+   const card=g.closest('.card');
+   card.style.setProperty('--c1',c1);card.style.setProperty('--c2',c2);
+   for(const x of g.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b?'true':'false');
+  });
+ }
+}
+</script>
+</body>
+</html>
