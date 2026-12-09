@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#23408e">
 <title>2027 교무수첩 선택 안내</title>
-<meta name="claude:search" content="교직원에게 2027 업무용 수첩(교무수첩) 4가지 선택지를 안내하는 페이지입니다. 다이어리 2종과 패드폴리오, 접이식 독서대를 그림 카드로 보여 주고, 색상을 골라 내 선택을 한 줄로 정리해 복사할 수 있습니다. 학교 비품 선택 안내, 신청 안내 페이지와 비슷합니다.">
+<meta name="claude:search" content="교직원에게 2027 업무용 수첩(교무수첩) 4가지 선택지를 안내하는 페이지입니다. 다이어리 2종과 패드폴리오, 접이식 독서대를 그림 카드로 보여 주고, 색상을 고르고 이름을 적어 선택을 확정하면 학교 신청 시트에 바로 기록됩니다. 학교 비품 선택 안내, 신청 안내 페이지와 비슷합니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
 <style>
 /* VOICE everyday: 동료 교직원에게 건네는 친근하고 짧은 안내
@@ -43,7 +43,7 @@ h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
  <div class="wrap">
   <small>교직원 안내 · 2027 업무용 수첩(교무수첩)</small>
   <h1>올해 교무수첩은 4가지 중에서 골라 주세요</h1>
-  <p>다이어리를 쓰지 않는 선생님도 계셔서, 올해는 다이어리 2종에 업무용품 2종을 더했습니다. 1인당 1개를 받으실 수 있습니다.</p>
+  <p>다이어리를 쓰지 않는 선생님도 계셔서, 올해는 다이어리 2종에 업무용품 2종을 더했습니다. 1인당 1개를 받으실 수 있습니다. 고르신 뒤 화면 아래에 이름을 적고 ‘선택 확정’을 눌러 주세요.</p>
   <div class="paths">
    <a class="path" href="#diary"><b>다이어리를 쓰신다면</b><span>양지 다이어리 또는 모트모트 만년형 다이어리</span><br><em>선택 1 · 2</em></a>
    <a class="path" href="#other"><b>다이어리를 잘 안 쓰신다면</b><span>메모용 패드폴리오 또는 접이식 독서대</span><br><em>선택 3 · 4</em></a>
@@ -88,6 +88,11 @@ h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
 .sw button:focus-visible,.pick:focus-visible,.go:focus-visible,.path:focus-visible,.bar button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 @media(max-width:600px){.pic{aspect-ratio:2/1}.body{padding:14px 16px 16px;gap:8px}.card h3{font-size:18px}.desc{font-size:15px}.num{top:10px;left:10px}.kind{top:10px;right:10px}}
 @media(pointer:coarse){.sw button{min-height:44px}}
+.none{flex-direction:row;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-top:18px;padding:16px 18px;border-style:dashed}
+.none b{display:block;font-size:17px}
+.none span{font-size:15px;color:var(--mut)}
+.none .pick{flex:none;min-width:11em}
+.none.on .pick{background:var(--red);color:#fff}
 </style>
 
 <section class="band grp" id="diary">
@@ -242,43 +247,74 @@ h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
    </article>
 
   </div>
+  <div class="none card" data-id="0" data-name="구입하지 않음">
+   <div><b>이번에는 받지 않을게요</b><span>위 네 가지가 모두 필요 없으시면 ‘구입하지 않음’으로 제출해 주세요.</span></div>
+   <button type="button" class="pick">구입하지 않음</button>
+  </div>
   <p class="one" style="margin-top:16px">그림과 색상 견본은 이해를 돕기 위한 것이라 실제 제품 색과 조금 다를 수 있습니다. 정확한 색은 ‘상품 자세히 보기’에서 확인해 주세요.</p>
  </div>
 </section>
 
 <style>
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(0,0,0,.08);padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom,0px))}
-.bar .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px}
-.bar .txt{flex:1;font-size:15px;line-height:1.4}
+.bar form{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 16px}
+.bar .txt{font-size:15px;line-height:1.4}
 .bar .txt small{display:block;color:var(--mut);font-size:13px}
 .bar .txt b{font-size:16px}
-.bar button{flex:none;min-height:46px;padding:0 18px;border:0;border-radius:12px;background:var(--blue);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.bar .row{display:flex;gap:8px}
+.bar input{width:9.5em;min-height:46px;padding:0 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.bar input:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+.bar button{flex:none;min-height:46px;padding:0 18px;border:0;border-radius:12px;background:var(--blue);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap}
 .bar button:disabled{background:var(--tint);color:var(--mut);cursor:default}
-@media(max-width:600px){.bar .txt b{font-size:15px}.bar button{padding:0 14px}}
+.bar .msg{grid-column:1/-1;margin:0;font-size:14px;font-weight:600}
+.bar .msg:empty{display:none}
+.bar .msg.ok{color:light-dark(#137a3a,#5fd38d)}
+.bar .msg.err{color:var(--red)}
+@media(max-width:700px){body{padding-bottom:calc(220px + env(safe-area-inset-bottom,0px))}.bar form{grid-template-columns:minmax(0,1fr)}.bar .row input{flex:1;width:auto}.bar .txt b{font-size:15px}}
 </style>
 <div class="bar" role="region" aria-label="내 선택">
- <div class="in">
+ <form id="f" autocomplete="on" novalidate>
   <div class="txt" id="mine" aria-live="polite"><small>내 선택</small>아직 고르지 않으셨어요. 마음에 드는 카드에서 ‘이걸로 고르기’를 눌러 주세요.</div>
-  <button type="button" id="copy" disabled>복사</button>
- </div>
+  <div class="row">
+   <label for="nm" class="sr">이름</label>
+   <input id="nm" name="name" type="text" placeholder="이름" maxlength="20" autocomplete="name">
+   <button type="submit" id="ok" disabled>선택 확정</button>
+  </div>
+  <p class="msg" id="msg" role="status"></p>
+ </form>
 </div>
+<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="shine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs></svg>
 
 <script>
 {
+ // 구글 Apps Script 웹 앱 주소 (2027 교직원 업무용 수첩 구입 시트에 기록)
+ const ENDPOINT='https://script.google.com/macros/s/AKfycbxgvZ5KOzzKb7tiluE0M1nOh14UrxygMtVEuoAVrXnt9X-vvhOPNCxK0lHvxAIdTLkVXw/exec';
  const cards=[...document.querySelectorAll('.card')];
  const mine=document.getElementById('mine');
- const copyBtn=document.getElementById('copy');
- let picked=null;
+ const nm=document.getElementById('nm');
+ const ok=document.getElementById('ok');
+ const msg=document.getElementById('msg');
+ let picked=null,sending=false;
  const colorOf=c=>{const b=c.querySelector('.sw button[aria-pressed=true]');return b?b.dataset.n:''};
- const line=()=>{if(!picked)return '';const col=colorOf(picked);return `선택 ${picked.dataset.id} · ${picked.dataset.name}${col?' · '+col:''}`};
- const save=()=>{try{localStorage.setItem('planner2027',JSON.stringify(picked?{id:picked.dataset.id,color:colorOf(picked)}:null))}catch(e){}};
+ const info=()=>{
+  if(!picked)return null;
+  if(picked.dataset.id==='0')return {choice:'구입하지 않음',item:'',color:'',text:'구입하지 않음'};
+  const col=colorOf(picked);
+  return {choice:'선택 '+picked.dataset.id,item:picked.dataset.name,color:col,text:`선택 ${picked.dataset.id} · ${picked.dataset.name}${col?' · '+col:''}`};
+ };
+ const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+ const load=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+ const save=()=>store('planner2027',picked?{id:picked.dataset.id,color:colorOf(picked)}:null);
+ const say=(t,cls)=>{msg.textContent=t;msg.className='msg'+(cls?' '+cls:'')};
+ const ready=()=>{ok.disabled=sending||!picked||!nm.value.trim()};
  const render=()=>{
-  for(const c of cards){c.classList.toggle('on',c===picked);c.querySelector('.pick').textContent=c===picked?'선택했어요':'이걸로 고르기'}
-  if(picked){mine.innerHTML='<small>내 선택</small><b></b>';mine.querySelector('b').textContent=line();copyBtn.disabled=false}
-  else{copyBtn.disabled=true}
-  copyBtn.textContent='복사';
+  for(const c of cards){c.classList.toggle('on',c===picked);const b=c.querySelector('.pick');if(c.dataset.id==='0')b.textContent=c===picked?'구입하지 않음 ✓':'구입하지 않음';else b.textContent=c===picked?'선택했어요':'이걸로 고르기'}
+  const i=info();
+  if(i){mine.innerHTML='<small>내 선택</small><b></b>';mine.querySelector('b').textContent=i.text}
+  else mine.innerHTML='<small>내 선택</small>아직 고르지 않으셨어요. 마음에 드는 카드에서 ‘이걸로 고르기’를 눌러 주세요.';
+  ready();
  };
  const setColor=(card,btn)=>{
   const [c1,c2]=btn.dataset.c.split(',');
@@ -287,18 +323,30 @@ h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
  };
  for(const c of cards){
   const g=c.querySelector('.sw');
-  if(g)g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setColor(c,b);if(picked===c){render();save()}});
-  c.querySelector('.pick').addEventListener('click',()=>{picked=picked===c?null:c;render();save()});
+  if(g)g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setColor(c,b);if(picked===c){render();save();say('')}});
+  c.querySelector('.pick').addEventListener('click',()=>{picked=picked===c?null:c;render();save();say('')});
  }
- copyBtn.addEventListener('click',async()=>{
-  const t=line();if(!t)return;
-  try{await navigator.clipboard.writeText(t);copyBtn.textContent='복사됨'}
-  catch(e){const r=document.createRange();r.selectNodeContents(mine.querySelector('b'));const s=getSelection();s.removeAllRanges();s.addRange(r);copyBtn.textContent='선택됨'}
+ nm.addEventListener('input',()=>{ready();say('')});
+ document.getElementById('f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const i=info(),name=nm.value.trim();
+  if(!i){say('먼저 위에서 하나를 골라 주세요.','err');return}
+  if(!name){say('이름을 적어 주세요.','err');nm.focus();return}
+  if(!ENDPOINT){say('아직 접수 준비 중입니다. 잠시 후 다시 시도해 주세요.','err');return}
+  sending=true;ready();ok.textContent='보내는 중…';say('');
+  try{
+   const r=await fetch(ENDPOINT,{method:'POST',body:new URLSearchParams({name,choice:i.choice,item:i.item,color:i.color})});
+   const d=await r.json();
+   if(!d.ok)throw new Error(d.error||'접수 실패');
+   store('planner2027name',name);
+   say(`${name} 선생님, ‘${i.text}’(으)로 ${d.updated?'변경':'접수'}되었습니다. 바꾸시려면 다시 고르고 ‘선택 확정’을 누르세요.`,'ok');
+  }catch(err){
+   say('접수하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.','err');
+  }finally{sending=false;ok.textContent='선택 확정';ready()}
  });
- try{
-  const s=JSON.parse(localStorage.getItem('planner2027')||'null');
-  if(s){const c=cards.find(x=>x.dataset.id===s.id);if(c){const b=[...c.querySelectorAll('.sw button')].find(x=>x.dataset.n===s.color);if(b)setColor(c,b);picked=c}}
- }catch(e){}
+ const s0=load('planner2027');
+ if(s0){const c=cards.find(x=>x.dataset.id===s0.id);if(c){const b=[...c.querySelectorAll('.sw button')].find(x=>x.dataset.n===s0.color);if(b)setColor(c,b);picked=c}}
+ const n0=load('planner2027name');if(typeof n0==='string')nm.value=n0;
  render();
 }
 </script>
