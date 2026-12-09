@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#23408e">
+<title>2027 교무수첩 선택 안내</title>
+<meta name="claude:search" content="교직원에게 2027 업무용 수첩(교무수첩) 4가지 선택지를 안내하는 페이지입니다. 다이어리 2종과 패드폴리오, 접이식 독서대를 그림 카드로 보여 주고, 색상을 골라 내 선택을 한 줄로 정리해 복사할 수 있습니다. 학교 비품 선택 안내, 신청 안내 페이지와 비슷합니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+/* VOICE everyday: 동료 교직원에게 건네는 친근하고 짧은 안내
+   IDEA 문구점 진열대 앞 상품 카드 — 고르고, 색을 정하고, 메모해 가는 흐름
+   PICTURE 4가지 물품 그림 카드, 고른 카드에 빨간 펜 동그라미, 아래에 '내 선택' 메모
+   COLOUR 흰 바탕, 잉크 #16202c, 블루블랙 #23408e 띠, 빨간 펜 #d93a26
+   TYPE Pretendard 800 + Pretendard
+   LAYOUT 파란 띠(제목·고르는 법) → 다이어리 2종 / 다이어리 대신 2종 → 내 선택 바(휴대폰은 화면 아래 고정) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f141b);--ink:light-dark(#16202c,#e8ecf1);--mut:light-dark(#5b6675,#9ba7b5);--line:light-dark(#e2e6eb,#283241);--blue:light-dark(#23408e,#1a2c63);--blue2:light-dark(#e9eefa,#1b2640);--red:light-dark(#d93a26,#ff6b56);--tint:light-dark(#f4f6f9,#161e29);--paper:light-dark(#fbfaf6,#e9e6dd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.band{padding-block:clamp(26px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--blue);color:#fff}
+.top small{display:block;font-size:14px;opacity:.85;margin-bottom:10px}
+.top h1{font-size:clamp(30px,4.4vw,48px);font-weight:800;line-height:1.12}
+.top p{margin:12px 0 0;max-width:58ch;font-size:17px;opacity:.92}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px;max-width:860px}
+.path{display:block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:14px 16px;color:#fff;text-decoration:none}
+.path:hover{background:rgba(255,255,255,.18)}
+.path b{display:block;font-size:17px;margin-bottom:2px}
+.path span{font-size:15px;opacity:.88}
+.path em{font-style:normal;display:inline-block;margin-top:8px;font-size:14px;font-weight:700;background:#fff;color:#16202c;border-radius:999px;padding:2px 10px}
+@media(max-width:600px){.top p{font-size:16px}.paths{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:20px}.path{padding:12px 14px}}
+</style>
+<header class="band top">
+ <div class="wrap">
+  <small>교직원 안내 · 2027 업무용 수첩(교무수첩)</small>
+  <h1>올해 교무수첩은 4가지 중에서 골라 주세요</h1>
+  <p>다이어리를 쓰지 않는 선생님도 계셔서, 올해는 다이어리 2종에 업무용품 2종을 더했습니다. 1인당 1개를 받으실 수 있습니다.</p>
+  <div class="paths">
+   <a class="path" href="#diary"><b>다이어리를 쓰신다면</b><span>날짜형 다이어리 또는 만년형 다이어리</span><br><em>선택 1 · 2</em></a>
+   <a class="path" href="#other"><b>다이어리를 잘 안 쓰신다면</b><span>메모용 패드폴리오 또는 접이식 독서대</span><br><em>선택 3 · 4</em></a>
+  </div>
+ </div>
+</header>
+
+<style>
+.grp{scroll-margin-top:16px}
+.grp+.grp{padding-top:0}
+.grp h2{font-size:clamp(22px,2.4vw,28px);font-weight:800;margin-bottom:4px}
+.grp .lead{color:var(--mut);margin:0 0 18px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:700px){.opts{grid-template-columns:minmax(0,1fr);gap:14px}}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg);transition:box-shadow .2s,border-color .2s}
+.card.on{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.pic{position:relative;background:var(--tint);aspect-ratio:24/13;max-height:250px}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}
+.num{position:absolute;top:12px;left:12px;font-size:14px;font-weight:800;color:var(--red);background:var(--bg);border:2px solid var(--red);border-radius:999px;padding:2px 11px}
+.kind{position:absolute;top:12px;right:12px;font-size:13px;color:var(--mut);background:var(--bg);border-radius:999px;padding:3px 10px}
+.ring{position:absolute;inset:8% 22%;border:3px solid var(--red);border-radius:50%;opacity:0;transform:rotate(-6deg) scale(.9);transition:opacity .25s,transform .25s;pointer-events:none}
+.card.on .ring{opacity:.85;transform:rotate(-6deg) scale(1)}
+.body{display:flex;flex-direction:column;gap:10px;padding:16px 18px 18px;flex:1}
+.card h3{font-size:19px;font-weight:800}
+.desc{margin:0;color:var(--mut);font-size:15.5px}
+.good{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:15px}
+.good li{display:flex;gap:8px}
+.good li::before{content:"";flex:none;width:7px;height:7px;margin-top:9px;border-radius:50%;background:var(--red)}
+.lab{font-size:14px;font-weight:700;margin-top:4px}
+.sw{display:flex;flex-wrap:wrap;gap:6px}
+.sw button{display:flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px 4px 5px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.sw button i{display:flex;width:26px;height:26px;border-radius:50%;overflow:hidden;border:1px solid rgba(0,0,0,.15)}
+.sw button i u{flex:1}
+.sw button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.one{font-size:14px;color:var(--mut)}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;margin-top:auto;padding-top:6px}
+.pick,.go{display:flex;justify-content:center;align-items:center;min-height:46px;border-radius:12px;font:inherit;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer;text-align:center;padding:0 12px}
+.pick{border:2px solid var(--red);background:var(--bg);color:var(--red)}
+.card.on .pick{background:var(--red);color:#fff}
+.go{border:0;background:var(--blue2);color:var(--ink)}
+.go:hover{background:var(--blue);color:#fff}
+.sw button:focus-visible,.pick:focus-visible,.go:focus-visible,.path:focus-visible,.bar button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(max-width:600px){.pic{aspect-ratio:2/1}.body{padding:14px 16px 16px;gap:8px}.card h3{font-size:18px}.desc{font-size:15px}.num{top:10px;left:10px}.kind{top:10px;right:10px}}
+@media(pointer:coarse){.sw button{min-height:44px}}
+</style>
+
+<section class="band grp" id="diary">
+ <div class="wrap">
+  <h2>다이어리를 쓰신다면</h2>
+  <p class="lead">일정과 업무 기록을 수첩에 적는 분께 맞습니다.</p>
+  <div class="opts">
+
+   <article class="card" data-id="1" data-name="양지다이어리 유즈어리25B" style="--c1:#22314f;--c2:#9aa0a8">
+    <div class="pic">
+     <svg viewBox="0 0 240 130" aria-label="양지 유즈어리 다이어리 그림">
+      <ellipse cx="122" cy="121" rx="58" ry="5" fill="#000" opacity=".13"/>
+      <rect x="90" y="16" width="76" height="102" rx="5" fill="var(--paper)"/>
+      <rect x="82" y="11" width="78" height="106" rx="6" fill="var(--c1)"/>
+      <rect x="82" y="11" width="17" height="106" rx="6" fill="var(--c2)"/>
+      <rect x="94" y="11" width="5" height="106" fill="var(--c2)"/>
+      <rect x="143" y="11" width="6" height="106" fill="var(--c2)"/>
+      <rect x="82" y="11" width="78" height="106" rx="6" fill="url(#shine)"/>
+      <text x="121" y="48" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" opacity=".75" letter-spacing="1">2027</text>
+      <rect x="108" y="55" width="26" height="1.5" fill="#fff" opacity=".45"/>
+     </svg>
+     <span class="ring"></span><span class="num">선택 1</span><span class="kind">날짜가 있는 다이어리</span>
+    </div>
+    <div class="body">
+     <h3>양지다이어리 유즈어리25B</h3>
+     <p class="desc">해마다 많은 선생님이 고르신 양지 다이어리입니다. 두 가지 색을 배색한 표지입니다.</p>
+     <div class="lab">색상</div>
+     <div class="sw" role="group" aria-label="선택 1 색상">
+      <button type="button" data-n="네이비+그레이" data-c="#22314f,#9aa0a8" aria-pressed="true"><i><u style="background:#22314f"></u><u style="background:#9aa0a8"></u></i>네이비+그레이</button>
+      <button type="button" data-n="레드+베이지" data-c="#9e2429,#dcc9a8" aria-pressed="false"><i><u style="background:#9e2429"></u><u style="background:#dcc9a8"></u></i>레드+베이지</button>
+      <button type="button" data-n="브라운+탄" data-c="#5a3a24,#c49a6c" aria-pressed="false"><i><u style="background:#5a3a24"></u><u style="background:#c49a6c"></u></i>브라운+탄</button>
+      <button type="button" data-n="블랙+그레이" data-c="#1d1d1f,#8e9196" aria-pressed="false"><i><u style="background:#1d1d1f"></u><u style="background:#8e9196"></u></i>블랙+그레이</button>
+     </div>
+     <div class="acts">
+      <button type="button" class="pick">이걸로 고르기</button>
+      <a class="go" href="https://www.coupang.com/vp/products/9701018733?itemId=29019774452&vendorItemId=95947522269&q=%EC%96%91%EC%A7%80%EB%8B%A4%EC%9D%B4%EC%96%B4%EB%A6%AC+%EC%9C%A0%EC%A6%88%EC%96%B4%EB%A6%AC25b&searchId=3eebfe77712891&sourceType=search&rank=0&itemsCount=60&searchRank=0&traceId=mxedr906" target="_blank" rel="noopener">상품 자세히 보기</a>
+     </div>
+    </div>
+   </article>
+
+   <article class="card" data-id="2" data-name="모트모트 만년형 다이어리 스토리 + 플랜보드" style="--c1:#263a63;--c2:#263a63">
+    <div class="pic">
+     <svg viewBox="0 0 240 130" aria-label="모트모트 만년형 다이어리와 플랜보드 그림">
+      <ellipse cx="120" cy="121" rx="70" ry="5" fill="#000" opacity=".13"/>
+      <g transform="rotate(6 166 74)">
+       <rect x="140" y="32" width="52" height="84" rx="4" fill="#fff" stroke="#000" stroke-opacity=".12"/>
+       <rect x="140" y="32" width="52" height="12" rx="4" fill="var(--c1)"/>
+       <g fill="none" stroke="#000" stroke-opacity=".14">
+        <path d="M145 52h42M145 63h42M145 74h42M145 85h42M145 96h42M145 107h42"/>
+        <path d="M151 48v64M157 48v64M163 48v64M169 48v64M175 48v64M181 48v64"/>
+       </g>
+       <rect x="158" y="65" width="6" height="6" fill="var(--red)" opacity=".7"/>
+      </g>
+      <rect x="64" y="16" width="76" height="102" rx="9" fill="var(--paper)"/>
+      <rect x="56" y="11" width="78" height="106" rx="10" fill="var(--c1)"/>
+      <rect x="56" y="11" width="78" height="106" rx="10" fill="url(#shine)"/>
+      <rect x="72" y="35" width="46" height="24" rx="4" fill="#fff" opacity=".9"/>
+      <text x="95" y="51" text-anchor="middle" font-size="9" font-weight="700" fill="#16202c">STORY</text>
+      <rect x="123" y="11" width="4" height="106" fill="#000" opacity=".12"/>
+     </svg>
+     <span class="ring"></span><span class="num">선택 2</span><span class="kind">만년형 다이어리</span>
+    </div>
+    <div class="body">
+     <h3>모트모트 만년형 다이어리 스토리 + 플랜보드 먼슬리</h3>
+     <p class="desc">날짜를 직접 적어 쓰는 다이어리라 쉬는 기간이 있어도 빈 페이지가 남지 않습니다. 한 달 계획판(플랜보드)도 함께 드립니다.</p>
+     <div class="lab">색상</div>
+     <div class="sw" role="group" aria-label="선택 2 색상">
+      <button type="button" data-n="네이비" data-c="#263a63,#263a63" aria-pressed="true"><i><u style="background:#263a63"></u></i>네이비</button>
+      <button type="button" data-n="핑크" data-c="#efb3c3,#efb3c3" aria-pressed="false"><i><u style="background:#efb3c3"></u></i>핑크</button>
+      <button type="button" data-n="레드" data-c="#c8343a,#c8343a" aria-pressed="false"><i><u style="background:#c8343a"></u></i>레드</button>
+      <button type="button" data-n="버터" data-c="#f1dc8c,#f1dc8c" aria-pressed="false"><i><u style="background:#f1dc8c"></u></i>버터</button>
+      <button type="button" data-n="그레이" data-c="#9b9ea3,#9b9ea3" aria-pressed="false"><i><u style="background:#9b9ea3"></u></i>그레이</button>
+      <button type="button" data-n="커피" data-c="#6b4a36,#6b4a36" aria-pressed="false"><i><u style="background:#6b4a36"></u></i>커피</button>
+     </div>
+     <div class="acts">
+      <button type="button" class="pick">이걸로 고르기</button>
+      <a class="go" href="https://www.coupang.com/vp/products/9801880383?itemId=29351195339&vendorItemId=96264340180" target="_blank" rel="noopener">다이어리 보기</a>
+      <a class="go" href="https://www.coupang.com/vp/products/7858649419?itemId=21439291851&vendorItemId=81028663978" target="_blank" rel="noopener">플랜보드 보기</a>
+     </div>
+    </div>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<section class="band grp" id="other">
+ <div class="wrap">
+  <h2>다이어리를 잘 안 쓰신다면</h2>
+  <p class="lead">회의 메모나 자료 보기에 더 쓸모 있는 물품입니다.</p>
+  <div class="opts">
+
+   <article class="card" data-id="3" data-name="스탠다드 패드폴리오 A5 + 리갈 패드 A5 2세트" style="--c1:#d8c6a6;--c2:#d8c6a6">
+    <div class="pic">
+     <svg viewBox="0 0 240 130" aria-label="패드폴리오와 리갈 패드 그림">
+      <ellipse cx="120" cy="121" rx="84" ry="5" fill="#000" opacity=".13"/>
+      <rect x="36" y="14" width="84" height="104" rx="6" fill="var(--c1)"/>
+      <rect x="120" y="14" width="84" height="104" rx="6" fill="var(--c1)"/>
+      <rect x="36" y="14" width="168" height="104" rx="6" fill="url(#shine)"/>
+      <rect x="116" y="14" width="8" height="104" fill="#000" opacity=".14"/>
+      <path d="M43 72h70v40H43z" fill="#000" opacity=".10"/>
+      <rect x="52" y="80" width="30" height="19" rx="2" fill="#fff" opacity=".85"/>
+      <rect x="130" y="21" width="66" height="90" rx="2" fill="#f7e98a"/>
+      <rect x="130" y="21" width="66" height="10" fill="#c9b54a"/>
+      <g stroke="#6b9bd1" stroke-opacity=".55"><path d="M134 41h58M134 49h58M134 57h58M134 65h58M134 73h58M134 81h58M134 89h58M134 97h58M134 105h58"/></g>
+      <path d="M143 33v76" stroke="var(--red)" stroke-opacity=".7"/>
+      <rect x="183" y="24" width="5" height="30" rx="2" fill="#2b2b2b" transform="rotate(14 185 39)"/>
+     </svg>
+     <span class="ring"></span><span class="num">선택 3</span><span class="kind">메모·서류 정리</span>
+    </div>
+    <div class="body">
+     <h3>스탠다드 패드폴리오 A5 + 리갈 패드 A5 2세트</h3>
+     <p class="desc">리갈 패드를 끼워 쓰는 A5 커버입니다. 회의·연수 메모를 적고, 다 쓰면 패드만 바꿔 끼우면 됩니다.</p>
+     <div class="lab">색상</div>
+     <div class="sw" role="group" aria-label="선택 3 색상">
+      <button type="button" data-n="베이지" data-c="#d8c6a6,#d8c6a6" aria-pressed="true"><i><u style="background:#d8c6a6"></u></i>베이지</button>
+      <button type="button" data-n="블랙" data-c="#222326,#222326" aria-pressed="false"><i><u style="background:#222326"></u></i>블랙</button>
+      <button type="button" data-n="그레이" data-c="#8d9095,#8d9095" aria-pressed="false"><i><u style="background:#8d9095"></u></i>그레이</button>
+      <button type="button" data-n="네이비" data-c="#273857,#273857" aria-pressed="false"><i><u style="background:#273857"></u></i>네이비</button>
+     </div>
+     <div class="acts">
+      <button type="button" class="pick">이걸로 고르기</button>
+      <a class="go" href="https://www.coupang.com/vp/products/4900028893?itemId=25755415530&vendorItemId=92743641753" target="_blank" rel="noopener">상품 자세히 보기</a>
+     </div>
+    </div>
+   </article>
+
+   <article class="card" data-id="4" data-name="코믈리 다용도 높이 조절 접이식 독서대">
+    <div class="pic">
+     <svg viewBox="0 0 240 130" aria-label="접이식 독서대 그림">
+      <ellipse cx="120" cy="121" rx="72" ry="5" fill="#000" opacity=".13"/>
+      <path d="M88 116l22-56M152 116l-22-56" stroke="#7d848c" stroke-width="4" stroke-linecap="round"/>
+      <path d="M78 104l24-86h62l-5 86z" fill="#d9dde2"/>
+      <path d="M78 104l24-86h7l-24 86z" fill="#fff" opacity=".55"/>
+      <rect x="70" y="101" width="96" height="8" rx="3" fill="#aab1b9"/>
+      <path d="M92 96l16-70 25 3-13 67z" fill="#fff" stroke="#000" stroke-opacity=".12"/>
+      <path d="M120 96l13-67 27-3-5 70z" fill="#fbfbf8" stroke="#000" stroke-opacity=".12"/>
+      <g stroke="#000" stroke-opacity=".13"><path d="M106 42l18 2M104 52l18 2M101 62l18 2M99 72l18 2M134 42l20-2M132 52l21-2M131 62l21-2M129 72l22-2"/></g>
+      <path d="M102 113h34" stroke="#7d848c" stroke-width="4" stroke-linecap="round"/>
+     </svg>
+     <span class="ring"></span><span class="num">선택 4</span><span class="kind">독서·자료 보기</span>
+    </div>
+    <div class="body">
+     <h3>코믈리 다용도 높이 조절 접이식 독서대</h3>
+     <p class="desc">책, 교과서, 태블릿을 세워 볼 수 있고 높이를 조절할 수 있습니다. 접으면 서랍에 넣어 둘 수 있습니다.</p>
+     <p class="one">색상은 한 가지라 따로 고르지 않으셔도 됩니다.</p>
+     <div class="acts">
+      <button type="button" class="pick">이걸로 고르기</button>
+      <a class="go" href="https://www.coupang.com/vp/products/7187172452?itemId=18138407570&vendorItemId=85294721324" target="_blank" rel="noopener">상품 자세히 보기</a>
+     </div>
+    </div>
+   </article>
+
+  </div>
+  <p class="one" style="margin-top:16px">그림과 색상 견본은 이해를 돕기 위한 것이라 실제 제품 색과 조금 다를 수 있습니다. 정확한 색은 ‘상품 자세히 보기’에서 확인해 주세요.</p>
+ </div>
+</section>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(0,0,0,.08);padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom,0px))}
+.bar .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.bar .txt{flex:1;font-size:15px;line-height:1.4}
+.bar .txt small{display:block;color:var(--mut);font-size:13px}
+.bar .txt b{font-size:16px}
+.bar button{flex:none;min-height:46px;padding:0 18px;border:0;border-radius:12px;background:var(--blue);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.bar button:disabled{background:var(--tint);color:var(--mut);cursor:default}
+@media(max-width:600px){.bar .txt b{font-size:15px}.bar button{padding:0 14px}}
+</style>
+<div class="bar" role="region" aria-label="내 선택">
+ <div class="in">
+  <div class="txt" id="mine" aria-live="polite"><small>내 선택</small>아직 고르지 않으셨어요. 마음에 드는 카드에서 ‘이걸로 고르기’를 눌러 주세요.</div>
+  <button type="button" id="copy" disabled>복사</button>
+ </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="shine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs></svg>
+
+<script>
+{
+ const cards=[...document.querySelectorAll('.card')];
+ const mine=document.getElementById('mine');
+ const copyBtn=document.getElementById('copy');
+ let picked=null;
+ const colorOf=c=>{const b=c.querySelector('.sw button[aria-pressed=true]');return b?b.dataset.n:''};
+ const line=()=>{if(!picked)return '';const col=colorOf(picked);return `선택 ${picked.dataset.id} · ${picked.dataset.name}${col?' · '+col:''}`};
+ const save=()=>{try{localStorage.setItem('planner2027',JSON.stringify(picked?{id:picked.dataset.id,color:colorOf(picked)}:null))}catch(e){}};
+ const render=()=>{
+  for(const c of cards){c.classList.toggle('on',c===picked);c.querySelector('.pick').textContent=c===picked?'선택했어요':'이걸로 고르기'}
+  if(picked){mine.innerHTML='<small>내 선택</small><b></b>';mine.querySelector('b').textContent=line();copyBtn.disabled=false}
+  else{copyBtn.disabled=true}
+  copyBtn.textContent='복사';
+ };
+ const setColor=(card,btn)=>{
+  const [c1,c2]=btn.dataset.c.split(',');
+  card.style.setProperty('--c1',c1);card.style.setProperty('--c2',c2);
+  for(const x of card.querySelectorAll('.sw button'))x.setAttribute('aria-pressed',x===btn?'true':'false');
+ };
+ for(const c of cards){
+  const g=c.querySelector('.sw');
+  if(g)g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setColor(c,b);if(picked===c){render();save()}});
+  c.querySelector('.pick').addEventListener('click',()=>{picked=picked===c?null:c;render();save()});
+ }
+ copyBtn.addEventListener('click',async()=>{
+  const t=line();if(!t)return;
+  try{await navigator.clipboard.writeText(t);copyBtn.textContent='복사됨'}
+  catch(e){const r=document.createRange();r.selectNodeContents(mine.querySelector('b'));const s=getSelection();s.removeAllRanges();s.addRange(r);copyBtn.textContent='선택됨'}
+ });
+ try{
+  const s=JSON.parse(localStorage.getItem('planner2027')||'null');
+  if(s){const c=cards.find(x=>x.dataset.id===s.id);if(c){const b=[...c.querySelectorAll('.sw button')].find(x=>x.dataset.n===s.color);if(b)setColor(c,b);picked=c}}
+ }catch(e){}
+ render();
+}
+</script>
+</body>
+</html>
