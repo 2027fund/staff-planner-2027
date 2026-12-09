@@ -256,28 +256,46 @@ h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
 </section>
 
 <style>
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(0,0,0,.08);padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom,0px))}
-.bar form{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 16px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--blue);color:#fff;box-shadow:0 -8px 28px rgba(15,25,60,.28);padding:14px max(5vw,16px) calc(14px + env(safe-area-inset-bottom,0px));border-top:4px solid var(--red)}
+.bar form{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 20px}
+.steps{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.steps li{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:3px 10px 3px 4px;border-radius:999px;background:rgba(255,255,255,.12);color:rgba(255,255,255,.75)}
+.steps li i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.2);font-style:normal;font-size:12px}
+.steps li.now{background:#fff;color:#16202c}
+.steps li.now i{background:var(--red);color:#fff}
+.steps li.done i{background:#5fd38d;color:#0f3b22}
 .bar .txt{font-size:15px;line-height:1.4}
-.bar .txt small{display:block;color:var(--mut);font-size:13px}
-.bar .txt b{font-size:16px}
-.bar .row{display:flex;gap:8px}
-.bar input{width:9.5em;min-height:46px;padding:0 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
-.bar input:focus-visible{outline:3px solid var(--red);outline-offset:1px}
-.bar button{flex:none;min-height:46px;padding:0 18px;border:0;border-radius:12px;background:var(--blue);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap}
-.bar button:disabled{background:var(--tint);color:var(--mut);cursor:default}
-.bar .msg{grid-column:1/-1;margin:0;font-size:14px;font-weight:600}
+.bar .txt small{display:block;color:rgba(255,255,255,.75);font-size:13px;font-weight:600}
+.bar .txt b{font-size:18px;font-weight:800}
+.bar .row{display:flex;gap:10px}
+.bar input{width:10em;min-height:52px;padding:0 14px;border:2px solid #fff;border-radius:12px;background:#fff;color:#16202c;font:inherit;font-size:17px;font-weight:700}
+.bar input::placeholder{color:#7a8494;font-weight:500}
+.bar input:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
+.bar #ok{flex:none;min-height:52px;padding:0 22px;border:0;border-radius:12px;background:var(--red);color:#fff;font:inherit;font-size:17px;font-weight:800;cursor:pointer;white-space:nowrap}
+.bar #ok:disabled{background:rgba(255,255,255,.18);color:rgba(255,255,255,.6);cursor:default}
+.bar #ok:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
+.bar .msg{grid-column:1/-1;margin:0;font-size:15px;font-weight:700;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.12)}
 .bar .msg:empty{display:none}
-.bar .msg.ok{color:light-dark(#137a3a,#5fd38d)}
-.bar .msg.err{color:var(--red)}
-@media(max-width:700px){body{padding-bottom:calc(220px + env(safe-area-inset-bottom,0px))}.bar form{grid-template-columns:minmax(0,1fr)}.bar .row input{flex:1;width:auto}.bar .txt b{font-size:15px}}
+.bar .msg.ok{background:#e3f8ea;color:#0f5a2c}
+.bar .msg.err{background:#ffe5e0;color:#a3220f}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,216,74,.95)}70%{box-shadow:0 0 0 14px rgba(255,216,74,0)}100%{box-shadow:0 0 0 0 rgba(255,216,74,0)}}
+.bar[data-step="1"] .steps li.now{animation:pulse 1.6s ease-out infinite}
+.bar[data-step="2"] input{animation:pulse 1.6s ease-out infinite;border-color:#ffd84a}
+.bar[data-step="3"] #ok{animation:pulse 1.6s ease-out infinite}
+@media (prefers-reduced-motion:reduce){.bar[data-step="2"] input,.bar[data-step="3"] #ok{box-shadow:0 0 0 4px #ffd84a}}
+@media(max-width:700px){body{padding-bottom:calc(250px + env(safe-area-inset-bottom,0px))}.bar{padding-top:12px}.bar form{grid-template-columns:minmax(0,1fr);gap:8px}.bar .row input{flex:1;width:auto}.bar .txt b{font-size:16px}.steps li{font-size:12px}}
 </style>
-<div class="bar" role="region" aria-label="내 선택">
+<div class="bar" role="region" aria-label="내 선택" data-step="1">
  <form id="f" autocomplete="on" novalidate>
+  <ol class="steps" aria-hidden="true">
+   <li id="s1"><i>1</i>품목 고르기</li>
+   <li id="s2"><i>2</i>이름 쓰기</li>
+   <li id="s3"><i>3</i>선택 확정</li>
+  </ol>
   <div class="txt" id="mine" aria-live="polite"><small>내 선택</small>아직 고르지 않으셨어요. 마음에 드는 카드에서 ‘이걸로 고르기’를 눌러 주세요.</div>
   <div class="row">
    <label for="nm" class="sr">이름</label>
-   <input id="nm" name="name" type="text" placeholder="이름" maxlength="20" autocomplete="name">
+   <input id="nm" name="name" type="text" placeholder="이름 입력" maxlength="20" autocomplete="name">
    <button type="submit" id="ok" disabled>선택 확정</button>
   </div>
   <p class="msg" id="msg" role="status"></p>
@@ -308,7 +326,14 @@ h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
  const load=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
  const save=()=>store('planner2027',picked?{id:picked.dataset.id,color:colorOf(picked)}:null);
  const say=(t,cls)=>{msg.textContent=t;msg.className='msg'+(cls?' '+cls:'')};
- const ready=()=>{ok.disabled=sending||!picked||!nm.value.trim()};
+ let done=false;
+ const bar=document.querySelector('.bar');
+ const ready=()=>{
+  ok.disabled=sending||!picked||!nm.value.trim();
+  const st=done?4:!picked?1:!nm.value.trim()?2:3;
+  bar.dataset.step=st;
+  [1,2,3].forEach(n=>{const li=document.getElementById('s'+n);li.className=n<st?'done':n===st?'now':''});
+ };
  const render=()=>{
   for(const c of cards){c.classList.toggle('on',c===picked);const b=c.querySelector('.pick');if(c.dataset.id==='0')b.textContent=c===picked?'구입하지 않음 ✓':'구입하지 않음';else b.textContent=c===picked?'선택했어요':'이걸로 고르기'}
   const i=info();
@@ -323,10 +348,10 @@ h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
  };
  for(const c of cards){
   const g=c.querySelector('.sw');
-  if(g)g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setColor(c,b);if(picked===c){render();save();say('')}});
-  c.querySelector('.pick').addEventListener('click',()=>{picked=picked===c?null:c;render();save();say('')});
+  if(g)g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setColor(c,b);if(picked===c){done=false;render();save();say('')}});
+  c.querySelector('.pick').addEventListener('click',()=>{picked=picked===c?null:c;done=false;render();save();say('')});
  }
- nm.addEventListener('input',()=>{ready();say('')});
+ nm.addEventListener('input',()=>{done=false;ready();say('')});
  document.getElementById('f').addEventListener('submit',async e=>{
   e.preventDefault();
   const i=info(),name=nm.value.trim();
@@ -338,7 +363,7 @@ h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
    const r=await fetch(ENDPOINT,{method:'POST',body:new URLSearchParams({name,choice:i.choice,item:i.item,color:i.color})});
    const d=await r.json();
    if(!d.ok)throw new Error(d.error||'접수 실패');
-   store('planner2027name',name);
+   store('planner2027name',name);done=true;
    say(`${name} 선생님, ‘${i.text}’(으)로 ${d.updated?'변경':'접수'}되었습니다. 바꾸시려면 다시 고르고 ‘선택 확정’을 누르세요.`,'ok');
   }catch(err){
    say('접수하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.','err');
